@@ -31,7 +31,7 @@ const bird = {
 const obstacles = {
     list: [],
     width: 65,
-    minTop: 40, // high fq (height of top pipe)
+    minTop: 40, // high fq (height of top pipe equilvalent)
     maxTop: 550, // low fq
     minGap: 100, // min gap inbtw so its playable
     speed: 4,
@@ -173,9 +173,9 @@ function drawObstacles() {
         ctx.drawImage(
             topObstacleImage, 
             obstacle.x, 
-            0,
+            obstacle.top - canvas.height,
             obstacles.width,
-            obstacle.top
+            canvas.height
         );
 
         ctx.drawImage(
@@ -183,7 +183,7 @@ function drawObstacles() {
             obstacle.x, 
             bottomY,
             obstacles.width,
-            bottomHeight
+            canvas.height
         );
     }
 }
@@ -215,7 +215,7 @@ function updateObstacles() {
 
             let topHeight = obstacles.maxTop - percentFrequency * (obstacles.maxTop - obstacles.minTop);
 
-            let maxGap = canvas.height - topHeight;
+            let maxGap = Math.min(400, canvas.height - topHeight);
             let gap = obstacles.minGap + percentVolume * Math.max(0, maxGap - obstacles.minGap);
 
             obstacles.list.push({ 
