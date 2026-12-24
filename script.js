@@ -91,6 +91,7 @@ function draw() { // define a function called 'draw'
     for (let i = 0; i < data.length; i++) { // loop through all frequencies in our data
         const height = data[i];
 
+        ctx.fillStyle = "#42a3b299";
         ctx.fillRect(
             i * barWidth,
             canvasHeight - height,
@@ -159,9 +160,9 @@ function flap() {
 
 function drawObstacles() {
     for (let i = 0; i < obstacles.list.length; i++) {
-        obstacle = obstacles.list[i];
-        bottomY = obstacle.top + obstacles.gap;
-        bottomHeight = canvas.height - bottomY;
+        let obstacle = obstacles.list[i];
+        let bottomY = obstacle.top + obstacles.gap;
+        let bottomHeight = canvas.height - bottomY;
 
         
         ctx.drawImage(
@@ -194,17 +195,17 @@ function updateObstacles() {
         let bassAverage = bassSum / 6;
 
         let midSum = 0;
-        for (let i = 0; i < 30; i++) {
+        for (let i = 0; i < 26; i++) {
             midSum += data[i];
         }
-        let midAverage = midSum / 24;
+        let midAverage = midSum / 26;
 
-        if (bassAverage > 180 && obstacleCooldown === 0) {
+        if ((bassAverage > 180) && (obstacleCooldown === 0)) {
             let minHeight = 80;
             let maxHeight = canvas.height - obstacles.gap - minHeight;
 
-            let normalizedHeight = 1 - (midAverage / 160);
-            let topHeight = Math.max(minHeight, Math.min(maxHeight, normalizedHeight * maxHeight));
+            let normalizedHeight = Math.max(0, Math.min(1, 1 - (midAverage / 255)));
+            let topHeight = minHeight + normalizedHeight * (maxHeight - minHeight);
 
             obstacles.list.push({ x: canvas.width, top: topHeight, passed: false });
             obstacleCooldown = 65;
@@ -215,7 +216,14 @@ function updateObstacles() {
         let obstacle = obstacles.list[i];
         obstacle.x -= obstacles.speed;
 
+        if ((bird.x < (obstacle.x + obstacles.width)) && ((bird.x + bird.width) > obstacle.x) && ((bird.y < obstacle.top) || ((bird.y + bird.height) > (obstacle.top + obstacles.gap)))) {
+            endGame();
+        }
 
+        if (obstacle.x + obstacles.width < 0) {
+            obstacles.list.shift();
+            i--;
+        }
     }
 }
 
