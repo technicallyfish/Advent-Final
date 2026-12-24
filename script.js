@@ -7,6 +7,51 @@ let audioCtx; // lets us interact with the browser's audio
 let analyzer; // the audio analyzer!
 let data; // frequency data
 
+const preset = document.getElementById("preset-button");
+
+//GAME VAR
+let birdImage;
+let topObstacleImage;
+let bottomObstacleImage;
+
+let score = 0;
+let gameOver = false;
+let obstacleCooldown = 0;
+
+const bird = {
+    x: 120,
+    y: canvas.height / 2,
+    width: 30,
+    height: 30,
+    velocity: 0,
+    gravity: 0.25,
+    jump: -5.5
+};
+
+const obstacles = {
+    list: [],
+    width: 65,
+    gap: 170,
+    speed: 4
+};
+
+
+function siteHandler() {
+    loadImages()
+
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    window.addEventListener("keydown", handleInput);
+    window.addEventListener("pointerdown", handleInput);
+}
+
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+
+//AUDIO FUNCTIONS
 file.onchange = () => { // makes the function run whenever you upload a file
     if (!file.files.length) return; // only run if a file was selected
 
@@ -36,20 +81,174 @@ audio.onplay = () => { // upon playing the song
 function draw() { // define a function called 'draw'
     analyzer.getByteFrequencyData(data);
 
-    ctx.clearRect(0, 0, canvas.width, canvas.height); // clear any other rectangles
+    const canvasWidth = window.innerWidth;
+    const canvasHeight = window.innerHeight;
 
-    const barWidth = canvas.width / data.length; // define a bar width
+    ctx.clearRect(0, 0, canvasWidth, canvasHeight); // clear any other rectangles
+
+    const barWidth = canvasWidth / data.length; // define a bar width
 
     for (let i = 0; i < data.length; i++) { // loop through all frequencies in our data
         const height = data[i];
 
         ctx.fillRect(
             i * barWidth,
-            canvas.height - height,
+            canvasHeight - height,
             barWidth,
             height
         ); // create one bar!
     }
 
+    updateBird();
+    drawBird();
+    updateObstacles();
+    drawObstacles();
+
     requestAnimationFrame(draw);
 }
+
+preset.onclick = () => {
+    audio.src = "see_you_tomorrow.wav";
+    // audio.loop = true;
+
+    // uploadLabel.textContent = "Change Song";
+
+    // songNameDisplay.textContent = "See you tomorrow";
+    
+    audio.play()
+}
+
+//GAME FUNCTIONS
+function loadImages() {
+    birdImage = new Image();
+    birdImage.src = "flying_fish.png";
+
+    topObstacleImage = new Image();
+    topObstacleImage.src = "flying_fish.png";
+
+    bottomObstacleImage = new Image();
+    bottomObstacleImage.src = "flying_fish.png";
+}
+
+function drawBird() {
+    ctx.drawImage(
+      birdImage,
+      bird.x,
+      bird.y,
+      bird.width,
+      bird.height
+    );
+}
+
+function updateBird() {
+    if (audio.paused) return;
+
+    bird.velocity += bird.gravity;
+    bird.y += bird.velocity;
+
+    if (bird.y + bird.height >= canvas.height || bird.y < 0) {
+        endGame();
+    }
+}
+
+function flap() {
+    if (!audio.paused && !gameOver) {
+        bird.velocity = bird.jump;
+    }
+}
+
+function drawObstacles() {
+    for (let i = 0; i < obstacles.list.length; i++) {
+        obstacle = obstacles.list[i];
+        bottomY = obstacle.top + obstacles.gap;
+        bottomHeight = canvas.height - bottomY;
+
+        
+        ctx.drawImage(
+            topObstacleImage, 
+            obstacle.x, 
+            0,
+            obstacles.width,
+            obstacle.top
+        );
+
+        ctx.drawImage(
+            bottomObstacleImage, 
+            obstacle.x, 
+            bottomY,
+            obstacles.width,
+            bottomHeight
+        );
+    }
+}
+
+function updateObstacles() {
+    if (audio.paused) return;
+    if (obstacleCooldown > 0) obstacleCooldown--;
+
+    if (analyzer && data) {
+        let bassSum = 0;
+        for (let i = 0; i < 6; i++) {
+            bassSum += data[i];
+        }
+        let bassAverage = bassSum / 6;
+
+        let midSum = 0;
+        for (let i = 0; i < 30; i++) {
+            midSum += data[i];
+        }
+        let midAverage = midSum / 24;
+
+        if (bassAverage > 180 && obstacleCooldown === 0) {
+            let minHeight = 80;
+            let maxHeight = canvas.height - obstacles.gap - minHeight;
+
+            let normalizedHeight = 1 - (midAverage / 160);
+            let topHeight = Math.max(minHeight, Math.min(maxHeight, normalizedHeight * maxHeight));
+
+            obstacles.list.push({ x: canvas.width, top: topHeight, passed: false });
+            obstacleCooldown = 65;
+        }
+    }
+
+    for (let i = 0; i < obstacles.list.length; i++) {
+        let obstacle = obstacles.list[i];
+        obstacle.x -= obstacles.speed;
+
+
+    }
+}
+
+function endGame() {
+    gameOver = true;
+    audio.pause();
+}
+
+function resetGame() {
+    bird.y = canvas.height / 2;
+    bird.velocity = 0;
+    obstacles.list = [];
+    score = 0;
+    obstacleCooldown = 0;
+    gameOver = false;
+
+    if (audio.src) {
+        audio.currentTime = 0;
+        audio.play();
+    }
+}
+
+function handleInput(e) {
+    if (e.type === "keydown" && e.code !== "Space") return;
+    if (e.type === "keydown") e.preventDefault();
+
+    if (gameOver) {
+        resetGame();
+    } else {
+        flap();
+    }
+}
+
+
+//MAIN
+siteHandler();

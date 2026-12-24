@@ -18,6 +18,11 @@ html, body {
     min-height: 100vh;
 }
 
+.ui-overlay {
+    position: relative;
+    z-index: 10;
+}
+
 #canvas {
     position: fixed;
     top: 0;
@@ -34,4 +39,19 @@ html, body {
 
 h1 {
     margin: 16px
+}
+
+#preset-button {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    padding: 16px;
+    background-color: #ece578;
+    border-radius: 8px;
+    font-size: larger;
+    max-width: fit-content;
+}
+
+#preset-button:hover {
+    transform: scale(1.02);
 }

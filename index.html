@@ -4,13 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
-    <title>Document</title>
+    <title>Until Next Time</title>
 </head>
 <body>
-    <input type="file" id="file" accept="audio/*">
-    <audio id="audio" controls></audio>
-    <canvas id="canvas" width="800" height="300"></canvas>
-    
+    <div id="ui-overlay">
+        <h1>Flappy Visualizer</h1>
+        <input type="file" id="file" accept="audio/*">
+        <audio id="audio" controls></audio>
+    </div>
+    <div>
+        <button id="preset-button">🎵</button>
+    </div>
+
+    <canvas id="canvas"></canvas>
+
     <script src="script.js"></script>
 </body>
 </html>
