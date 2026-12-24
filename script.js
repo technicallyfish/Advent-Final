@@ -31,8 +31,13 @@ const bird = {
 const obstacles = {
     list: [],
     width: 65,
-    gap: 170,
-    speed: 4
+    minTop: 40, // high fq (height of top pipe)
+    maxTop: 550, // low fq
+    minGap: 100, // min gap inbtw so its playable
+    speed: 4,
+    spacing: 320, // btw obstacles
+    displacement: 0, // px since last obstacle
+    volumeTheshold: 10 // min avg volume to spawn
 };
 
 
@@ -161,7 +166,7 @@ function flap() {
 function drawObstacles() {
     for (let i = 0; i < obstacles.list.length; i++) {
         let obstacle = obstacles.list[i];
-        let bottomY = obstacle.top + obstacles.gap;
+        let bottomY = obstacle.top + obstacle.gap;
         let bottomHeight = canvas.height - bottomY;
 
         
@@ -185,30 +190,40 @@ function drawObstacles() {
 
 function updateObstacles() {
     if (audio.paused) return;
-    if (obstacleCooldown > 0) obstacleCooldown--;
+    
+    obstacles.displacement += obstacles.speed;
 
-    if (analyzer && data) {
-        let bassSum = 0;
-        for (let i = 0; i < 6; i++) {
-            bassSum += data[i];
+    if (analyzer && data && (obstacles.displacement >= obstacles.spacing)) {
+        obstacles.displacement = 0;
+
+
+
+        let totalVolume = 0;
+        let weightedFrequencySum = 0;
+
+        for (let i = 0; i < data.length; i++) {
+            totalVolume += data[i];
+            weightedFrequencySum += i * data[i];
         }
-        let bassAverage = bassSum / 6;
 
-        let midSum = 0;
-        for (let i = 0; i < 26; i++) {
-            midSum += data[i];
-        }
-        let midAverage = midSum / 26;
+        let averageVolume = totalVolume / data.length;
 
-        if ((bassAverage > 180) && (obstacleCooldown === 0)) {
-            let minHeight = 80;
-            let maxHeight = canvas.height - obstacles.gap - minHeight;
+        if (averageVolume >= obstacles.volumeTheshold) {
+            let averageFrequencyBin = totalVolume > 0 ? weightedFrequencySum / totalVolume : 0;
+            let percentFrequency = Math.min(1, averageFrequencyBin / (data.length * 0.5));
+            let percentVolume = Math.min(1, averageVolume / 180);
 
-            let normalizedHeight = Math.max(0, Math.min(1, 1 - (midAverage / 255)));
-            let topHeight = minHeight + normalizedHeight * (maxHeight - minHeight);
+            let topHeight = obstacles.maxTop - percentFrequency * (obstacles.maxTop - obstacles.minTop);
 
-            obstacles.list.push({ x: canvas.width, top: topHeight, passed: false });
-            obstacleCooldown = 65;
+            let maxGap = canvas.height - topHeight;
+            let gap = obstacles.minGap + percentVolume * Math.max(0, maxGap - obstacles.minGap);
+
+            obstacles.list.push({ 
+                x: canvas.width, 
+                top: topHeight, 
+                gap: gap,
+                passed: false 
+            });
         }
     }
 
@@ -216,7 +231,7 @@ function updateObstacles() {
         let obstacle = obstacles.list[i];
         obstacle.x -= obstacles.speed;
 
-        if ((bird.x < (obstacle.x + obstacles.width)) && ((bird.x + bird.width) > obstacle.x) && ((bird.y < obstacle.top) || ((bird.y + bird.height) > (obstacle.top + obstacles.gap)))) {
+        if ((bird.x < (obstacle.x + obstacles.width)) && ((bird.x + bird.width) > obstacle.x) && ((bird.y < obstacle.top) || ((bird.y + bird.height) > (obstacle.top + obstacle.gap)))) {
             endGame();
         }
 
@@ -237,7 +252,7 @@ function resetGame() {
     bird.velocity = 0;
     obstacles.list = [];
     score = 0;
-    obstacleCooldown = 0;
+    obstacles.displacement = 0;
     gameOver = false;
 
     if (audio.src) {
