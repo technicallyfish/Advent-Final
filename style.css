@@ -1,0 +1,37 @@
+html, body {
+    position: relative;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: #518ad0;
+    background-image: linear-gradient(#518ad0, #d3f2f4);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
+    /* color: #081024 2c3e5f; */
+    color: #ffffff;
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: min(25px);
+    padding: 20px;
+    min-height: 100vh;
+}
+
+#canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: block;
+    width: 100vw;
+    height: 100vh;
+    z-index: 2;
+    cursor: pointer;
+    pointer-events: none;
+    touch-action: none;
+    mix-blend-mode: multiply;
+} 
+
+h1 {
+    margin: 16px
+}
