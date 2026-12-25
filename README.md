@@ -23,4 +23,5 @@ If you want to cheese it...
 ### BUGS (kinda more like flaws)
 - ICICLE HITBOXES: are just the image size, which is a big rectangle that does include some transparency unfortunately, so you may have to be extra careful
 - same with the fish hitbox
+- also due to obstacles spawning off the screen, there will still be obstacles after the audio finishes; finish those and then you'll be done!
 
