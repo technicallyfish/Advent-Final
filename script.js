@@ -204,7 +204,7 @@ function drawBird() {
 }
 
 function updateBird() {
-    if (audio.paused) return;
+    if ((audio.paused && !audio.ended) || gameOver || deliveryComplete) return;
 
     bird.velocity += bird.gravity;
     bird.y += bird.velocity;
@@ -215,7 +215,7 @@ function updateBird() {
 }
 
 function flap() {
-    if (!audio.paused && !gameOver) {
+    if ((audio.ended || !audio.paused) && !gameOver && !deliveryComplete) {
         bird.velocity = bird.jump;
     }
 }
@@ -245,11 +245,11 @@ function drawObstacles() {
 }
 
 function updateObstacles() {
-    if (audio.paused) return;
+    if ((audio.paused && !audio.ended) || gameOver || deliveryComplete) return;
     
     obstacles.displacement += obstacles.speed;
 
-    if (analyzer && data && (obstacles.displacement >= obstacles.spacing)) {
+    if (!audio.ended && analyzer && data && (obstacles.displacement >= obstacles.spacing)) {
         obstacles.displacement = 0;
 
 
@@ -296,11 +296,19 @@ function updateObstacles() {
             i--;
         }
     }
+
+    if (audio.ended && obstacles.list.length === 0) {
+        completeDelivery();
+    }
 }
 
 function endGame() {
     gameOver = true;
     audio.pause();
+}
+
+function completeDelivery() {
+    deliveryComplete = true;
 }
 
 function resetGame() {
@@ -310,6 +318,7 @@ function resetGame() {
     score = 0;
     obstacles.displacement = 0;
     gameOver = false;
+    deliveryComplete = false;
 
     if (audio.src) {
         audio.currentTime = 0;
