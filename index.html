@@ -8,30 +8,40 @@
 </head>
     <body>
         <div id="ui-overlay">
-            <h1>Flappy Visualizer</h1>
+            <div class="intro">
+                <h1>The night approaches its end...</h1>
+                <p id="count">0 wishes</p>
+            </div>
+            <div id="end-thanks" hidden>
+                <h1>Thanks for playing!</h1>
+            </div>
             <div id="audio-ui" hidden>
-                <input type="file" id="file" accept="audio/*">
-                <audio id="audio" controls></audio>
-                <button id="preset-button">🎵</button>
+                <label for="file" id="upload-button">Upload Audio</label>
+                <input type="file" id="file" accept="audio/*" hidden>
+                <audio id="audio"></audio> <!-- used to be a controls next to audio -->
+                <button id="preset-button">Play Preset</button>
             </div>
         </div>
 
         <canvas id="canvas" hidden></canvas>
 
         <div id="message-stuff">
-            <p id="count">0 wishes</p>
-            <p id="hint" hidden>tap the tree where you want your fish!</p>
-            <div id="tree">
-            <img id="treeImg" src="tree.png" alt="snow-covered aspen tree">
-            </div>
-            <br>
 
-            <button id="hangButton">leave a fish</button>
+            <p id="hint" hidden>tap the tree where you want your fish!</p>
+            <div id="tree" hidden>
+                <img id="treeImg" src="tree.png" alt="snow-covered aspen tree">
+            </div>
+
+            <button id="hangButton">Make a wish</button>
             <button id="cancelButton" class="outline" hidden>cancel :[</button>
+
+            <div class="intro" id="intro-ui">
+                <img id="distant-tree-image" src="distant_tree.png" alt="distant tree">
+            </div>
             
             <dialog id="writeBox">
                 <form id="form">
-                    <h2>Make a wish</h2>
+                    <h2>Send a wish (or a message)</h2>
             
                     <p>Pick a fish:</p>
                     <div id="picker">
@@ -52,7 +62,7 @@
                         </div>
                     </div>
             
-                    <p class="note">note: everyone who visits this page can read your wish :]</p>
+                    <p class="note">note: everyone who visits this page can read your message :]</p>
             
                     <button type="submit">Deliver Fish</button>
                     <button type="button" id="formCancel" class="outline">cancel</button>
@@ -88,6 +98,12 @@
                 <p id="readMessage"></p>
                 <p id="readName" class="note"></p>
                 <button id="closeButton" class="outline">close</button>
+            </dialog>
+
+            <dialog id="end-box">
+                <h2>Fish displayed!</h2>
+                <p>Feel free to hang out and read the other messages or refresh to deliver another!</p>
+                <button id="end-understood">Okay!</button>
             </dialog>
         </div>
 

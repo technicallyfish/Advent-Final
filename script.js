@@ -14,9 +14,9 @@ let tipHeights = [];
 let tipSolidHeights = [];
 
 //GAME VAR
-let birdImage;
-let topObstacleImage;
-let bottomObstacleImage;
+let birdImage = new Image();
+let topObstacleImage = new Image();
+let bottomObstacleImage = new Image();
 
 let score = 0;
 let gameOver = false;
@@ -86,6 +86,13 @@ const tryAgain = document.getElementById("try-again");
 const deliveryInstructionsBox = document.getElementById("delivery-instructions");
 const deliveryUnderstood = document.getElementById("delivery-instructions-understood");
 
+const endBox = document.getElementById("end-box");
+const endUnderstood = document.getElementById("end-understood");
+
+const introUI = document.getElementsByClassName("intro");
+
+const endText = document.getElementById("end-thanks");
+
 let tapX = 0;
 let tapY = 0;
 let fishCount = 0;
@@ -124,6 +131,8 @@ file.onchange = () => { // makes the function run whenever you upload a file
 };
 
 audio.onplay = () => { // upon playing the song
+    audioUI.hidden = true;
+
     if (!audioCtx) { // make sure everything is only initialized once
         audioCtx = new AudioContext(); // if the browser-audio connection doesn't exist, create it!
 
@@ -230,16 +239,13 @@ preset.onclick = () => {
 
 //GAME FUNCTIONS
 function loadImages() {
-    birdImage = new Image();
     birdImage.src = "fish1.png";
     birdImage.onload = () => {
         bird.width = (30 * birdImage.naturalWidth) / birdImage.naturalHeight;
     };
 
-    topObstacleImage = new Image();
     topObstacleImage.src = "obstacle_top.png";
 
-    bottomObstacleImage = new Image();
     bottomObstacleImage.src = "obstacle_bottom.png";
 }
 
@@ -399,6 +405,7 @@ function resetGame() {
         audio.currentTime = 0;
         audio.load();
     }
+    audioUI.hidden = false;
 }
 
 
@@ -475,6 +482,8 @@ tree.addEventListener("click", function (event) {
 
     pendingFish = null;
     stopPlacing();
+
+    endBox.showModal();
 });
 
 form.addEventListener("submit", function (event) {
@@ -491,7 +500,6 @@ form.addEventListener("submit", function (event) {
     writeBox.close();
 
     birdImage.src = picture;
-
     deliveryInstructionsBox.showModal();
 });
 
@@ -504,6 +512,10 @@ deliveryUnderstood.addEventListener("click", function () {
     canvas.hidden = false;
     resizeCanvas();
     resetGame();
+
+    for (const element of introUI) {
+        element.style.display = "none";
+    }
 });
 
 formCancel.addEventListener("click", function () {
@@ -514,6 +526,10 @@ closeButton.addEventListener("click", function () {
     readBox.close();
 });
 
+endUnderstood.addEventListener("click", function () {
+    endBox.close();
+    endText.hidden = false;
+});
 
 //MAIN
 siteHandler();
