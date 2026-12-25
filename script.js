@@ -87,7 +87,9 @@ const deliveryInstructionsBox = document.getElementById("delivery-instructions")
 const deliveryUnderstood = document.getElementById("delivery-instructions-understood");
 
 const endBox = document.getElementById("end-box");
+const endCancelBox = document.getElementById("end-box-cancel");
 const endUnderstood = document.getElementById("end-understood");
+const endCancelUnderstood = document.getElementById("end-understood-cancel");
 
 const introUI = document.getElementsByClassName("intro");
 
@@ -461,7 +463,10 @@ function stopPlacing() {
     cancelButton.hidden = true;
 }
  
-cancelButton.addEventListener("click", stopPlacing);
+cancelButton.addEventListener("click", function (event) {
+    stopPlacing();
+    endCancelBox.showModal();
+});
 
 tree.addEventListener("click", function (event) {
     if (!placing) return;
@@ -528,6 +533,11 @@ closeButton.addEventListener("click", function () {
 
 endUnderstood.addEventListener("click", function () {
     endBox.close();
+    endText.hidden = false;
+});
+
+endCancelUnderstood.addEventListener("click", function () {
+    endCancelBox.close();
     endText.hidden = false;
 });
 

@@ -28,12 +28,12 @@
         <div id="message-stuff">
 
             <p id="hint" hidden>tap the tree where you want your fish!</p>
+            <button id="cancelButton" class="outline" hidden>I actually don't want to deliver :[</button>
             <div id="tree" hidden>
                 <img id="treeImg" src="tree.png" alt="snow-covered aspen tree">
             </div>
 
             <button id="hangButton">Make a wish</button>
-            <button id="cancelButton" class="outline" hidden>cancel :[</button>
 
             <div class="intro" id="intro-ui">
                 <img id="distant-tree-image" src="distant_tree.png" alt="distant tree">
@@ -104,6 +104,12 @@
                 <h2>Fish displayed!</h2>
                 <p>Feel free to hang out and read the other messages or refresh to deliver another!</p>
                 <button id="end-understood">Okay!</button>
+            </dialog>
+
+            <dialog id="end-box-cancel">
+                <h2>Fish not displayed!</h2>
+                <p>Refresh if you actually want to send a message, or if not, feel free to hang out and read the other messages!</p>
+                <button id="end-understood-cancel">Okay!</button>
             </dialog>
         </div>
 

@@ -82,6 +82,7 @@ button {
     top: 85%;
     left: 50%;
     transform: translate(-50%, -50%);
+    border-radius: 20px;
     font-size: larger;
     width: 300px;
     height: fit-content;
@@ -113,9 +114,14 @@ button {
 }
 
 #tree {
-    position: relative;
+    position: absolute;
+    top: calc(50% - 300px);
+    left: 50%;
+    transform: translateX(-50%);
+    transform-origin: top center;   
     width: fit-content;
     margin: 16px auto;
+    bottom: 5
 }
  
 #treeImage {
@@ -208,9 +214,11 @@ input, textarea {
 
 
 #distant-tree-image {
-    position: relative;
-    scale: 0.75;
-    object-fit: cover;
+    position: absolute;
+    top: calc(50% - 300px);
+    left: 50%;
+    transform: translateX(-50%) scale(0.75);
+    width: auto;
     z-index: -1;
 }
 
