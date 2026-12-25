@@ -10,6 +10,7 @@ let data; // frequency data
 const preset = document.getElementById("preset-button");
 
 let tipHeights = [];
+let tipSolidHeights = [];
 
 //GAME VAR
 let birdImage;
@@ -101,12 +102,18 @@ function draw() { // define a function called 'draw'
         tipHeights.push(integerGenerator(25, 55));
     }
 
+    for (let i = 0; i < data.length; i++) {
+        tipSolidHeights.push(integerGenerator(20, 50));
+    }
+
     ctx.clearRect(0, 0, canvasWidth, canvasHeight); // clear any other rectangles
 
     const barWidth = canvasWidth / data.length; // define a bar width
 
     for (let i = 0; i < data.length; i++) { // loop through all frequencies in our data
         const height = data[i];
+        const tipHeight = Math.min(height, tipHeights[i]);
+        const tipSolidHeight = Math.min(height, tipSolidHeights[i]);
 
         ctx.fillStyle = "#627de0";
         ctx.fillRect(
@@ -123,19 +130,30 @@ function draw() { // define a function called 'draw'
         );
 
         if (height > 0) {
-            const tipHeight = Math.min(height, tipHeights[i]);
             ctx.fillStyle = "#6e9ee7";
+            ctx.beginPath();
+            ctx.moveTo(i * barWidth, canvasHeight - height);
+            ctx.lineTo((i * barWidth) + ((barWidth - 5) / 2), canvasHeight - height - tipHeight);
+            ctx.lineTo((i * barWidth) + (barWidth - 5), canvasHeight - height);
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.moveTo(i * barWidth, height);
+            ctx.lineTo((i * barWidth) + ((barWidth - 5) / 2), height + tipHeight);
+            ctx.lineTo((i * barWidth) + (barWidth - 5), height);
+            ctx.fill();
+           
             ctx.fillRect(
                 i * barWidth,
                 canvasHeight - height,
                 barWidth - 5,
-                tipHeight
+                tipSolidHeight
             ); // create one bar!
             ctx.fillRect(
                 i * barWidth,
-                height - tipHeight,
+                height - tipSolidHeight,
                 barWidth - 5,
-                tipHeight
+                tipSolidHeight
             ); // create one bar!
         }
     }
