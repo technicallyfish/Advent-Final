@@ -2,7 +2,7 @@ html, body {
     position: relative;
     margin: 0;
     padding: 0;
-    overflow: hidden;
+    /*overflow: hidden;*/
     background: #0f1934;
     background-image: linear-gradient(#0f1934, #1c335d, #3a5fa9, #507fc6);
     background-repeat: no-repeat;
@@ -54,4 +54,108 @@ h1 {
 
 #preset-button:hover {
     transform: scale(1.02);
+}
+
+/* MESSAGEING */
+button {
+    color: #ffffff;
+    border-width: 5px;
+    border-color: #2c3e5f;
+    border-radius: 5px;
+    background-color: #558AB9;
+}
+
+#formCancel, #closeButton, #cancelButton {
+    color: #2c3e5f;
+    background-color: white;
+}
+
+.columns {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+#tree {
+    position: relative;
+    width: fit-content;
+    margin: 16px auto;
+}
+ 
+#treeImage {
+    display: block;
+    width: 300px;
+    max-width: 80vw;
+    height: fit-content;
+}
+
+#tree.placing {
+    outline: 3px dashed gold;
+}
+
+.outline {
+    background: transparent;
+    color: inherit;
+}
+
+.gift {
+    position: absolute;
+    width: auto;
+    transform: translate(-50%, -50%);
+}
+ 
+.gift:hover {
+    transform: translate(-50%, -50%) scale(1.2);
+}
+ 
+#tree.placing .gift {
+    pointer-events: none;
+}
+
+#picker {
+    display: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+#picker input {
+    position: absolute;
+    opacity: 0;
+}
+
+#picker img {
+    width: 56px;
+    height: 56px;
+    padding: 4px;
+    object-fit: contain;
+    border: 3px solid transparent;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+#picker input:checked + img {
+    border-color: #558AB9;
+    background: #e5f3e9;
+}
+
+dialog {
+    border: none;
+    border-radius: 20px;
+}
+
+input, textarea {
+    border-width: 5px;
+    border-color: #2c3e5f;
+    border-radius: 5px;
 }

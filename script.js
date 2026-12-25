@@ -180,7 +180,7 @@ preset.onclick = () => {
 //GAME FUNCTIONS
 function loadImages() {
     birdImage = new Image();
-    birdImage.src = "flying_fish.png";
+    birdImage.src = "fish1.png";
     birdImage.onload = () => {
         bird.width = (30 * birdImage.naturalWidth) / birdImage.naturalHeight;
     };
@@ -326,6 +326,122 @@ function handleInput(e) {
         flap();
     }
 }
+
+//MESSAGE STUFF
+const firebaseConfig = {
+    apiKey: "AIzaSyAFcPrCojG41OzIM4smW81cZmk4DDk5tEY",
+    authDomain: "advent-final.firebaseapp.com",
+    databaseURL: "https://advent-final-default-rtdb.firebaseio.com",
+    projectId: "advent-final",
+    storageBucket: "advent-final.firebasestorage.app",
+    messagingSenderId: "276224514641",
+    appId: "1:276224514641:web:3345e346ba10bb258b7670"
+};
+
+firebase.initializeApp(firebaseConfig);
+const notebook = firebase.database().ref("fish");
+
+const tree = document.getElementById("tree");
+const count = document.getElementById("count");
+const hint = document.getElementById("hint");
+const hangButton = document.getElementById("hangButton");
+const cancelButton = document.getElementById("cancelButton");
+ 
+const writeBox = document.getElementById("writeBox");
+const form = document.getElementById("form");
+const nameInput = document.getElementById("nameInput");
+const messageInput = document.getElementById("messageInput");
+const formCancel = document.getElementById("formCancel");
+ 
+const readBox = document.getElementById("readBox");
+const readfish = document.getElementById("readfish");
+const readMessage = document.getElementById("readMessage");
+const readName = document.getElementById("readName");
+const closeButton = document.getElementById("closeButton");
+
+let tapX = 0;
+let tapY = 0;
+let fishCount = 0;
+let placing = false;
+
+function showfish(id, fish) {
+    const image = document.createElement("img");
+    image.src = fish.picture;
+    image.className = "fish";
+    image.style.left = fish.x + "%";
+    image.style.top = fish.y + "%";
+    image.dataset.id = id; 
+ 
+    image.addEventListener("click", function () {
+        readfish.src = fish.picture;
+        readMessage.textContent = fish.message;
+        readName.textContent = "from " + fish.name;
+        readBox.dataset.currentId;
+        readBox.showModal();
+    });
+ 
+    tree.appendChild(image);
+ 
+    fishCount = fishCount + 1;
+    count.textContent = "Wishes: " + fishCount;
+}
+
+notebook.on("child_added", function (snapshot) {
+    showfish(snapshot.key, snapshot.val());
+});
+
+hangButton.addEventListener("click", function () {
+    placing = true;
+    tree.classList.add("placing");
+    hint.hidden = false;
+    hangButton.hidden = true;
+    cancelButton.hidden = false;
+});
+ 
+function stopPlacing() {
+    placing = false;
+    tree.classList.remove("placing");
+    hint.hidden = true;
+    hangButton.hidden = false;
+    cancelButton.hidden = true;
+}
+ 
+cancelButton.addEventListener("click", stopPlacing);
+
+tree.addEventListener("click", function (event) {
+    if (!placing) return;
+ 
+    const box = tree.getBoundingClientRect();
+    tapX = Math.round((event.clientX - box.left) / box.width * 100);
+    tapY = Math.round((event.clientY - box.top) / box.height * 100);
+ 
+    stopPlacing();
+    writeBox.showModal();
+});
+
+form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    const picture = form.querySelector("input[name='fish']:checked").value;
+ 
+    notebook.push({
+        name: nameInput.value.trim(),
+        message: messageInput.value.trim(),
+        picture: picture,
+        x: tapX,
+        y: tapY
+    });
+ 
+    messageInput.value = "";
+    writeBox.close();
+});
+
+formCancel.addEventListener("click", function () {
+    writeBox.close();
+});
+ 
+closeButton.addEventListener("click", function () {
+    readBox.close();
+});
 
 
 //MAIN
