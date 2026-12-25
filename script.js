@@ -95,6 +95,9 @@ const introUI = document.getElementsByClassName("intro");
 
 const endText = document.getElementById("end-thanks");
 
+const cancelDelivery1 = document.getElementById("cancel-delivery-1"); // horrible naming/way of doing this i know
+const cancelDelivery2 = document.getElementById("cancel-delivery-2");
+
 let tapX = 0;
 let tapY = 0;
 let fishCount = 0;
@@ -467,6 +470,26 @@ cancelButton.addEventListener("click", function (event) {
     stopPlacing();
     endCancelBox.showModal();
 });
+
+function cancelDelivery() {
+    resetGame();
+
+    if (gameOverBox.open) gameOverBox.close();
+    if (deliveryInstructionsBox.open) deliveryInstructionsBox.close();
+
+    canvas.hidden = true;
+    audioUI.hidden = true;
+    tree.hidden = true;
+    pendingFish = null;
+
+    hangButton.hidden = false;
+    for (const element of introUI) {
+        element.style.display = "";
+    }
+}
+
+cancelDelivery1.addEventListener("click", cancelDelivery);
+cancelDelivery2.addEventListener("click", cancelDelivery);
 
 tree.addEventListener("click", function (event) {
     if (!placing) return;

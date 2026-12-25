@@ -251,3 +251,7 @@ input, textarea {
     background-color: #ece578;
 }
 
+ol {
+    text-align: left;
+}
+

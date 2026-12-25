@@ -53,19 +53,19 @@
                     
                     <div class="columns">
                         <div class="group">
-                            <label for="nameInput">your name:</label>
+                            <label for="nameInput">Your name:</label>
                             <input id="nameInput" type="text" maxlength="30" required>
                         </div>
                         <div class="group">
-                            <label for="messageInput">your message:</label>
+                            <label for="messageInput">Your message:</label>
                             <textarea id="messageInput" maxlength="200" rows="4" required></textarea>
                         </div>
                     </div>
             
-                    <p class="note">note: everyone who visits this page can read your message :]</p>
+                    <p class="note">Note: everyone who visits this page can read your message :]</p>
             
                     <button type="submit">Deliver Fish</button>
-                    <button type="button" id="formCancel" class="outline">cancel</button>
+                    <button type="button" id="formCancel" class="outline">Cancel</button>
                 </form>
             </dialog>
             
@@ -77,14 +77,15 @@
                     <li>Click to avoid the icicles</li>
                 </ol>
                 <button id="delivery-instructions-understood">Okay!</button>
-                <button id="cancel-delivery">Cancel Delivery</button>
+                <button id="cancel-delivery-1">Cancel Delivery</button>
             </dialog>
             
             <dialog id="game-over">
                 <h2>Delivery Failed</h2>
                 <p>Your message did not make it across safely... pls deliver again.</p>
+                <p>Hints: Louder music = bigger gaps, shorter music = shorter route</p>
                 <button id="try-again">Try again</button>
-                <button id="cancel-delivery">Cancel Delivery</button>
+                <button id="cancel-delivery-2">Cancel Delivery</button>
             </dialog>
 
             <dialog id="delivery-box">
