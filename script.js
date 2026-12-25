@@ -1,5 +1,6 @@
 const file = document.getElementById("file"); // file uploader
 const audio = document.getElementById("audio"); // you play audio through this
+const audioUI = document.getElementById("audio-ui");
 const canvas = document.getElementById("canvas"); // the tag we draw our visualizer to
 const ctx = canvas.getContext("2d"); // allows us to draw to the canvas
 
@@ -43,6 +44,53 @@ const obstacles = {
     displacement: 0, // px since last obstacle
     volumeTheshold: 10 // min avg volume to spawn
 };
+
+//MSG VAR 
+const firebaseConfig = {
+    apiKey: "AIzaSyAFcPrCojG41OzIM4smW81cZmk4DDk5tEY",
+    authDomain: "advent-final.firebaseapp.com",
+    databaseURL: "https://advent-final-default-rtdb.firebaseio.com",
+    projectId: "advent-final",
+    storageBucket: "advent-final.firebasestorage.app",
+    messagingSenderId: "276224514641",
+    appId: "1:276224514641:web:3345e346ba10bb258b7670"
+};
+
+firebase.initializeApp(firebaseConfig);
+const notebook = firebase.database().ref("fish");
+
+const tree = document.getElementById("tree");
+const count = document.getElementById("count");
+const hint = document.getElementById("hint");
+const hangButton = document.getElementById("hangButton");
+const cancelButton = document.getElementById("cancelButton");
+ 
+const writeBox = document.getElementById("writeBox");
+const form = document.getElementById("form");
+const nameInput = document.getElementById("nameInput");
+const messageInput = document.getElementById("messageInput");
+const formCancel = document.getElementById("formCancel");
+ 
+const readBox = document.getElementById("readBox");
+const readfish = document.getElementById("readfish");
+const readMessage = document.getElementById("readMessage");
+const readName = document.getElementById("readName");
+const closeButton = document.getElementById("closeButton");
+
+const deliveryBox = document.getElementById("delivery-box");
+const placeFish = document.getElementById("place-fish-button");
+
+const gameOverBox = document.getElementById("game-over");
+const tryAgain = document.getElementById("try-again");
+
+const deliveryInstructionsBox = document.getElementById("delivery-instructions");
+const deliveryUnderstood = document.getElementById("delivery-instructions-understood");
+
+let tapX = 0;
+let tapY = 0;
+let fishCount = 0;
+let placing = false;
+let pendingFish = null;
 
 //HELPER/MISC FUNCTIONS
 function siteHandler() {
@@ -194,6 +242,8 @@ function loadImages() {
 }
 
 function drawBird() {
+    if (deliveryComplete) return;
+    
     ctx.drawImage(
       birdImage,
       bird.x,
@@ -305,11 +355,34 @@ function updateObstacles() {
 function endGame() {
     gameOver = true;
     audio.pause();
+
+    gameOverBox.showModal();
 }
+
+tryAgain.addEventListener("click", function () {
+    gameOverBox.close();
+    resetGame();
+});
 
 function completeDelivery() {
     deliveryComplete = true;
+
+    canvas.hidden = true;
+    audioUI.hidden = true;
+    tree.hidden = false;
+
+    deliveryBox.showModal();
 }
+
+placeFish.addEventListener("click", function () {
+    deliveryBox.close();
+
+    placing = true;
+    tree.classList.add("placing");
+    hint.hidden = false;
+    hangButton.hidden = true;
+    cancelButton.hidden = false;
+});
 
 function resetGame() {
     bird.y = canvas.height / 2;
@@ -326,55 +399,21 @@ function resetGame() {
     }
 }
 
+
 function handleInput(e) {
+    if (canvas.hidden) return;
+
     if (e.type === "keydown" && e.code !== "Space") return;
     if (e.type === "keydown") e.preventDefault();
 
     if (gameOver) {
-        resetGame();
+        return;
     } else {
         flap();
     }
 }
 
 //MESSAGE STUFF
-const firebaseConfig = {
-    apiKey: "AIzaSyAFcPrCojG41OzIM4smW81cZmk4DDk5tEY",
-    authDomain: "advent-final.firebaseapp.com",
-    databaseURL: "https://advent-final-default-rtdb.firebaseio.com",
-    projectId: "advent-final",
-    storageBucket: "advent-final.firebasestorage.app",
-    messagingSenderId: "276224514641",
-    appId: "1:276224514641:web:3345e346ba10bb258b7670"
-};
-
-firebase.initializeApp(firebaseConfig);
-const notebook = firebase.database().ref("fish");
-
-const tree = document.getElementById("tree");
-const count = document.getElementById("count");
-const hint = document.getElementById("hint");
-const hangButton = document.getElementById("hangButton");
-const cancelButton = document.getElementById("cancelButton");
- 
-const writeBox = document.getElementById("writeBox");
-const form = document.getElementById("form");
-const nameInput = document.getElementById("nameInput");
-const messageInput = document.getElementById("messageInput");
-const formCancel = document.getElementById("formCancel");
- 
-const readBox = document.getElementById("readBox");
-const readfish = document.getElementById("readfish");
-const readMessage = document.getElementById("readMessage");
-const readName = document.getElementById("readName");
-const closeButton = document.getElementById("closeButton");
-
-let tapX = 0;
-let tapY = 0;
-let fishCount = 0;
-let placing = false;
-let pendingFish = null;
-
 function showfish(id, fish) {
     const image = document.createElement("img");
     image.src = fish.picture;
@@ -449,11 +488,20 @@ form.addEventListener("submit", function (event) {
     messageInput.value = "";
     writeBox.close();
 
-    placing = true;
-    tree.classList.add("placing");
-    hint.hidden = false;
+    birdImage.src = picture;
+
+    deliveryInstructionsBox.showModal();
+});
+
+deliveryUnderstood.addEventListener("click", function () {
+    deliveryInstructionsBox.close();
+
+    tree.hidden = true;
     hangButton.hidden = true;
-    cancelButton.hidden = false;
+    audioUI.hidden = false;
+    canvas.hidden = false;
+    resizeCanvas();
+    resetGame();
 });
 
 formCancel.addEventListener("click", function () {

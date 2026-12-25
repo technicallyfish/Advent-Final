@@ -9,12 +9,15 @@
     <body>
         <div id="ui-overlay">
             <h1>Flappy Visualizer</h1>
-            <input type="file" id="file" accept="audio/*">
-            <audio id="audio" controls></audio>
+            <div id="audio-ui" hidden>
+                <input type="file" id="file" accept="audio/*">
+                <audio id="audio" controls></audio>
+                <button id="preset-button">🎵</button>
+            </div>
         </div>
-        <div>
-            <button id="preset-button">🎵</button>
-        </div>
+
+        <canvas id="canvas" hidden></canvas>
+
         <div id="message-stuff">
             <p id="count">0 wishes</p>
             <p id="hint" hidden>tap the tree where you want your fish!</p>
@@ -51,10 +54,34 @@
             
                     <p class="note">note: everyone who visits this page can read your wish :]</p>
             
-                    <button type="submit">put fish on tree</button>
+                    <button type="submit">Deliver Fish</button>
                     <button type="button" id="formCancel" class="outline">cancel</button>
                 </form>
-            </dialog>        
+            </dialog>
+            
+            <dialog id="delivery-instructions">
+                <h2>Time to ship your fish!</h2>
+                <ol>
+                    <li>Put on an audio track to listen to during the delivery</li>
+                    <li>Play the track</li>
+                    <li>Click to avoid the icicles</li>
+                </ol>
+                <button id="delivery-instructions-understood">Okay!</button>
+                <button id="cancel-delivery">Cancel Delivery</button>
+            </dialog>
+            
+            <dialog id="game-over">
+                <h2>Delivery Failed</h2>
+                <p>Your message did not make it across safetly... pls deliver again.</p>
+                <button id="try-again">Try again</button>
+                <button id="cancel-delivery">Cancel Delivery</button>
+            </dialog>
+
+            <dialog id="delivery-box">
+                <h2>Delivery Complete</h2>
+                <p>Your message made it across. Now you can hang it on the tree!</p>
+                <button id="place-fish-button">Place Fish</button>
+            </dialog>
 
             <dialog id="readBox">
                 <img id="readfish" alt="" width="80">
@@ -63,8 +90,6 @@
                 <button id="closeButton" class="outline">close</button>
             </dialog>
         </div>
-
-        <canvas id="canvas"></canvas>
 
         <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
         <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
