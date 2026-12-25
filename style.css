@@ -3,8 +3,8 @@ html, body {
     margin: 0;
     padding: 0;
     overflow: hidden;
-    background: #518ad0;
-    background-image: linear-gradient(#518ad0, #d3f2f4);
+    background: #0f1934;
+    background-image: linear-gradient(#0f1934, #1c335d, #3a5fa9, #507fc6);
     background-repeat: no-repeat;
     background-position: center;
     background-size: cover;
@@ -34,7 +34,7 @@ html, body {
     cursor: pointer;
     pointer-events: none;
     touch-action: none;
-    mix-blend-mode: multiply;
+    mix-blend-mode: normal;
 } 
 
 h1 {

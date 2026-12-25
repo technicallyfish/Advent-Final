@@ -9,6 +9,8 @@ let data; // frequency data
 
 const preset = document.getElementById("preset-button");
 
+let tipHeights = [];
+
 //GAME VAR
 let birdImage;
 let topObstacleImage;
@@ -30,7 +32,7 @@ const bird = {
 
 const obstacles = {
     list: [],
-    width: 65,
+    width: 77,
     minTop: 40, // high fq (height of top pipe equilvalent)
     maxTop: 550, // low fq
     minGap: 100, // min gap inbtw so its playable
@@ -40,7 +42,7 @@ const obstacles = {
     volumeTheshold: 10 // min avg volume to spawn
 };
 
-
+//HELPER/MISC FUNCTIONS
 function siteHandler() {
     loadImages()
 
@@ -54,6 +56,12 @@ function siteHandler() {
 function resizeCanvas() {
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
+}
+
+function integerGenerator(min, max) {
+    min = Math.ceil(min);
+    max = Math.floor(max);
+    return Math.floor(Math.random() * (max - min + 1)) + min;
 }
 
 //AUDIO FUNCTIONS
@@ -89,6 +97,10 @@ function draw() { // define a function called 'draw'
     const canvasWidth = window.innerWidth;
     const canvasHeight = window.innerHeight;
 
+    for (let i = 0; i < data.length; i++) {
+        tipHeights.push(integerGenerator(25, 55));
+    }
+
     ctx.clearRect(0, 0, canvasWidth, canvasHeight); // clear any other rectangles
 
     const barWidth = canvasWidth / data.length; // define a bar width
@@ -96,13 +108,36 @@ function draw() { // define a function called 'draw'
     for (let i = 0; i < data.length; i++) { // loop through all frequencies in our data
         const height = data[i];
 
-        ctx.fillStyle = "#42a3b299";
+        ctx.fillStyle = "#627de0";
         ctx.fillRect(
             i * barWidth,
             canvasHeight - height,
-            barWidth,
+            barWidth - 5,
             height
         ); // create one bar!
+        ctx.fillRect(
+            i * barWidth,
+            0,
+            barWidth - 5,
+            height
+        );
+
+        if (height > 0) {
+            const tipHeight = Math.min(height, tipHeights[i]);
+            ctx.fillStyle = "#6e9ee7";
+            ctx.fillRect(
+                i * barWidth,
+                canvasHeight - height,
+                barWidth - 5,
+                tipHeight
+            ); // create one bar!
+            ctx.fillRect(
+                i * barWidth,
+                height - tipHeight,
+                barWidth - 5,
+                tipHeight
+            ); // create one bar!
+        }
     }
 
     updateBird();
@@ -128,12 +163,15 @@ preset.onclick = () => {
 function loadImages() {
     birdImage = new Image();
     birdImage.src = "flying_fish.png";
+    birdImage.onload = () => {
+        bird.width = (30 * birdImage.naturalWidth) / birdImage.naturalHeight;
+    };
 
     topObstacleImage = new Image();
-    topObstacleImage.src = "flying_fish.png";
+    topObstacleImage.src = "obstacle_top.png";
 
     bottomObstacleImage = new Image();
-    bottomObstacleImage.src = "flying_fish.png";
+    bottomObstacleImage.src = "obstacle_bottom.png";
 }
 
 function drawBird() {
@@ -167,7 +205,6 @@ function drawObstacles() {
     for (let i = 0; i < obstacles.list.length; i++) {
         let obstacle = obstacles.list[i];
         let bottomY = obstacle.top + obstacle.gap;
-        let bottomHeight = canvas.height - bottomY;
 
         
         ctx.drawImage(
