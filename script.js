@@ -19,6 +19,7 @@ let bottomObstacleImage;
 
 let score = 0;
 let gameOver = false;
+let deliveryComplete = false;
 let obstacleCooldown = 0;
 
 const bird = {
@@ -363,6 +364,7 @@ let tapX = 0;
 let tapY = 0;
 let fishCount = 0;
 let placing = false;
+let pendingFish = null;
 
 function showfish(id, fish) {
     const image = document.createElement("img");
@@ -391,11 +393,7 @@ notebook.on("child_added", function (snapshot) {
 });
 
 hangButton.addEventListener("click", function () {
-    placing = true;
-    tree.classList.add("placing");
-    hint.hidden = false;
-    hangButton.hidden = true;
-    cancelButton.hidden = false;
+    writeBox.showModal();
 });
  
 function stopPlacing() {
@@ -410,29 +408,43 @@ cancelButton.addEventListener("click", stopPlacing);
 
 tree.addEventListener("click", function (event) {
     if (!placing) return;
- 
+
+    const picture = form.querySelector("input[name='fish']:checked").value;
     const box = tree.getBoundingClientRect();
+    
     tapX = Math.round((event.clientX - box.left) / box.width * 100);
     tapY = Math.round((event.clientY - box.top) / box.height * 100);
  
+    notebook.push({
+        name: pendingFish.name.trim(),
+        message: pendingFish.message.trim(),
+        picture: pendingFish.picture,
+        x: tapX,
+        y: tapY
+    });
+
+    pendingFish = null;
     stopPlacing();
-    writeBox.showModal();
 });
 
 form.addEventListener("submit", function (event) {
     event.preventDefault();
     const picture = form.querySelector("input[name='fish']:checked").value;
- 
-    notebook.push({
+    
+    pendingFish = {
         name: nameInput.value.trim(),
         message: messageInput.value.trim(),
-        picture: picture,
-        x: tapX,
-        y: tapY
-    });
+        picture: picture
+    };
  
     messageInput.value = "";
     writeBox.close();
+
+    placing = true;
+    tree.classList.add("placing");
+    hint.hidden = false;
+    hangButton.hidden = true;
+    cancelButton.hidden = false;
 });
 
 formCancel.addEventListener("click", function () {

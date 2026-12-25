@@ -109,17 +109,17 @@ button {
     color: inherit;
 }
 
-.gift {
+.fish {
     position: absolute;
     width: auto;
     transform: translate(-50%, -50%);
 }
  
-.gift:hover {
+.fish:hover {
     transform: translate(-50%, -50%) scale(1.2);
 }
  
-#tree.placing .gift {
+#tree.placing .fish {
     pointer-events: none;
 }
 
