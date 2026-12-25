@@ -119,6 +119,8 @@ file.onchange = () => { // makes the function run whenever you upload a file
     if (!file.files.length) return; // only run if a file was selected
 
     audio.src = URL.createObjectURL(file.files[0]); // turn your audio into usable data for your script
+    
+    audio.play();
 };
 
 audio.onplay = () => { // upon playing the song
@@ -395,7 +397,7 @@ function resetGame() {
 
     if (audio.src) {
         audio.currentTime = 0;
-        audio.play();
+        audio.load();
     }
 }
 
@@ -448,7 +450,7 @@ function stopPlacing() {
     placing = false;
     tree.classList.remove("placing");
     hint.hidden = true;
-    hangButton.hidden = false;
+    //hangButton.hidden = false;
     cancelButton.hidden = true;
 }
  
