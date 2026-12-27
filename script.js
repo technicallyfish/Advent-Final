@@ -98,7 +98,7 @@ const endText = document.getElementById("end-thanks");
 const cancelDelivery1 = document.getElementById("cancel-delivery-1"); // horrible naming/way of doing this i know
 const cancelDelivery2 = document.getElementById("cancel-delivery-2");
 
-const introTree = document.getElementById("intro-ui");
+const introTree = document.getElementById("distant-tree-image");
 const returnHome = document.getElementById("return");
 
 const playAudio = document.getElementById("play-audio");
