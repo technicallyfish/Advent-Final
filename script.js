@@ -104,6 +104,8 @@ let fishCount = 0;
 let placing = false;
 let pendingFish = null;
 
+const hitStorage = {};
+
 //HELPER/MISC FUNCTIONS
 function siteHandler() {
     loadImages()
@@ -124,6 +126,29 @@ function integerGenerator(min, max) {
     min = Math.ceil(min);
     max = Math.floor(max);
     return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+function isOpaque(image, point, box = image.getBoundingClientRect()) {
+    if ((!image.complete) || (image.naturalWidth === 0)) return false;
+
+    const pointX = point.clientX ?? point.x;
+    const pointY = point.clientY ?? point.y;
+
+    const mouseX = Math.floor((pointX - box.left) * (image.naturalWidth / box.width));
+    const mouseY = Math.floor((pointY - box.top) * (image.naturalHeight / box.height));
+
+    if ((mouseX < 0) || (mouseY < 0) || (mouseX >= image.naturalWidth) || (mouseY >= image.naturalHeight)) return false;   
+
+    if (!hitStorage[image.src]) {
+        const hitCanvas = document.createElement("canvas");
+        hitCanvas.width = image.naturalWidth;
+        hitCanvas.height = image.naturalHeight;
+        const hitCanvasCtx = hitCanvas.getContext("2d", { willReadFrequently: true });
+        hitCanvasCtx.drawImage(image, 0, 0);
+        hitStorage[image.src] = hitCanvasCtx;
+    }
+
+    return hitStorage[image.src].getImageData(mouseX, mouseY, 1, 1).data[3] > 0;
 }
 
 //AUDIO FUNCTIONS
@@ -341,7 +366,8 @@ function updateObstacles() {
                 x: canvas.width, 
                 top: topHeight, 
                 gap: gap,
-                passed: false 
+                topBox: { left: canvas.width, top: topHeight - canvas.height, width: obstacles.width, height: canvas.height },
+                bottomBox: { left: canvas.width, top: topHeight + gap, width: obstacles.width, height: canvas.height }
             });
         }
     }
@@ -349,10 +375,30 @@ function updateObstacles() {
     for (let i = 0; i < obstacles.list.length; i++) {
         let obstacle = obstacles.list[i];
         obstacle.x -= obstacles.speed;
+        obstacle.topBox.left = obstacle.x;
+        obstacle.bottomBox.left = obstacle.x;
 
-        if ((bird.x < (obstacle.x + obstacles.width)) && ((bird.x + bird.width) > obstacle.x) && ((bird.y < obstacle.top) || ((bird.y + bird.height) > (obstacle.top + obstacle.gap)))) {
-            endGame();
+        const hitboxPoints = [
+            { x: bird.x + bird.width, y: bird.y + bird.height / 2 },
+            { x: bird.x + bird.width / 2, y: bird.y },
+            { x: bird.x + bird.width / 2, y: bird.y + bird.height },
+            { x: bird.x, y: bird.y + bird.height / 2 }
+        ];
+
+        for (let j = 0; j < hitboxPoints.length; j++) {
+            const point = hitboxPoints[j];
+
+            if (isOpaque(topObstacleImage, point, obstacle.topBox) ||
+                isOpaque(bottomObstacleImage, point, obstacle.bottomBox)) {
+                endGame();
+                break;
+            }
         }
+
+
+        // if ((bird.x < (obstacle.x + obstacles.width)) && ((bird.x + bird.width) > obstacle.x) && ((bird.y < obstacle.top) || ((bird.y + bird.height) > (obstacle.top + obstacle.gap)))) {
+        //     endGame();
+        // }
 
         if (obstacle.x + obstacles.width < 0) {
             obstacles.list.shift();
@@ -435,8 +481,14 @@ function showfish(id, fish) {
     image.style.left = fish.x + "%";
     image.style.top = fish.y + "%";
     image.dataset.id = id; 
+
+    image.addEventListener("pointermove", function (event) {
+        image.style.cursor = isOpaque(image, event) ? "pointer" : "default";
+    });
  
-    image.addEventListener("click", function () {
+    image.addEventListener("click", function (event) {
+        if (!isOpaque(image, event)) return;
+
         readfish.src = fish.picture;
         readMessage.textContent = fish.message;
         readName.textContent = "from " + fish.name;
