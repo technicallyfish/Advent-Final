@@ -20,10 +20,8 @@ If the game feels a bit difficult or is glitchy, here are some tips!
 If you want to cheese it...
 - upload a no-audio clip and no icicles will spawn lol; just don't hit the edges until the audio ends and it auto-prompts you
 
-### BUGS (kinda more like flaws)
-- ICICLE HITBOXES: are just the image size, which is a big rectangle that does include some transparency unfortunately, so you may have to be extra careful
-- same with the fish hitbox
-- also due to obstacles spawning off the screen, there will still be obstacles after the audio finishes; finish those and then you'll be done!
+### KEEP IN MIND (bugs that don't affect functionality)
+- due to obstacles spawning off the screen, there will still be obstacles after the audio finishes; finish those and then you'll be done!
 
 ### CREDITS
 ANIMATED SNOW BASE CODE: [CSS Falling Snow](https://purecss.com/falling-snow/#variant-2-code) - Pure CSS (code snippets free for personal/commerical use with no attribution)

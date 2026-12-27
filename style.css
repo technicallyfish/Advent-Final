@@ -301,7 +301,7 @@ ol {
     text-align: left;
 }
 
-.snow-stage {
+#snow-stage {
     position: fixed;
     inset: 0;
     pointer-events: none;

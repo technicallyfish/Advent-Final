@@ -103,6 +103,8 @@ const returnHome = document.getElementById("return");
 
 const playAudio = document.getElementById("play-audio");
 
+const snowStage = document.getElementById("snow-stage");
+
 let tapX = 0;
 let tapY = 0;
 let fishCount = 0;
@@ -439,6 +441,8 @@ function completeDelivery() {
     canvas.hidden = true;
     audioUI.hidden = true;
     tree.hidden = false;
+    snowStage.hidden = false;
+    returnHome.hidden = false;
 
     deliveryBox.showModal();
 }
@@ -627,6 +631,8 @@ deliveryUnderstood.addEventListener("click", function () {
     deliveryInstructionsBox.close();
 
     tree.hidden = true;
+    snowStage.hidden = true;
+    returnHome.hidden = true;
     hangButton.hidden = true;
     audioUI.hidden = false;
     canvas.hidden = false;
