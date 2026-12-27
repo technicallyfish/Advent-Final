@@ -280,6 +280,13 @@ ol {
     text-align: left;
 }
 
+.snow-stage {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
 /* code from pure css */
 /* each flake is a column as tall as the stage; the dot rides on top of it */
 .flake {
