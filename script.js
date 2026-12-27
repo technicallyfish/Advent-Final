@@ -98,6 +98,9 @@ const endText = document.getElementById("end-thanks");
 const cancelDelivery1 = document.getElementById("cancel-delivery-1"); // horrible naming/way of doing this i know
 const cancelDelivery2 = document.getElementById("cancel-delivery-2");
 
+const introTree = document.getElementById("intro-ui");
+const returnHome = document.getElementById("return");
+
 let tapX = 0;
 let tapY = 0;
 let fishCount = 0;
@@ -493,6 +496,15 @@ notebook.on("child_added", function (snapshot) {
     showfish(snapshot.key, snapshot.val());
 });
 
+introTree.addEventListener("click", function () {
+    for (const element of introUI) {
+        element.style.display = "none";
+    }
+
+    hangButton.hidden = true;
+    tree.hidden = false;
+});
+
 hangButton.addEventListener("click", function () {
     writeBox.showModal();
 });
@@ -512,6 +524,7 @@ cancelButton.addEventListener("click", function (event) {
 
 function cancelDelivery() {
     resetGame();
+    stopPlacing();
 
     if (gameOverBox.open) gameOverBox.close();
     if (deliveryInstructionsBox.open) deliveryInstructionsBox.close();
@@ -529,6 +542,7 @@ function cancelDelivery() {
 
 cancelDelivery1.addEventListener("click", cancelDelivery);
 cancelDelivery2.addEventListener("click", cancelDelivery);
+returnHome.addEventListener("click", cancelDelivery);
 
 function viewFish(event) {
     const allFish = tree.querySelectorAll(".fish");
