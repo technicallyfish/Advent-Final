@@ -25,3 +25,5 @@ If you want to cheese it...
 - same with the fish hitbox
 - also due to obstacles spawning off the screen, there will still be obstacles after the audio finishes; finish those and then you'll be done!
 
+### CREDITS
+ANIMATED SNOW BASE CODE: [CSS Falling Snow](https://purecss.com/falling-snow/#variant-2-code) - Pure CSS (code snippets free for personal/commerical use with no attribution)
