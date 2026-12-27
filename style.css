@@ -144,10 +144,12 @@ button {
     position: absolute;
     width: auto;
     transform: translate(-50%, -50%);
+    pointer-events: none;
 }
  
 .fish:hover {
     transform: translate(-50%, -50%) scale(1.2);
+    cursor: pointer;
 }
  
 #tree.placing .fish {

@@ -480,21 +480,8 @@ function showfish(id, fish) {
     image.className = "fish";
     image.style.left = fish.x + "%";
     image.style.top = fish.y + "%";
-    image.dataset.id = id; 
-
-    image.addEventListener("pointermove", function (event) {
-        image.style.cursor = isOpaque(image, event) ? "pointer" : "default";
-    });
- 
-    image.addEventListener("click", function (event) {
-        if (!isOpaque(image, event)) return;
-
-        readfish.src = fish.picture;
-        readMessage.textContent = fish.message;
-        readName.textContent = "from " + fish.name;
-        readBox.dataset.currentId;
-        readBox.showModal();
-    });
+    image.fish = fish;
+    image.dataset.id = id;
  
     tree.appendChild(image);
  
@@ -543,10 +530,42 @@ function cancelDelivery() {
 cancelDelivery1.addEventListener("click", cancelDelivery);
 cancelDelivery2.addEventListener("click", cancelDelivery);
 
+function viewFish(event) {
+    const allFish = tree.querySelectorAll(".fish");
+    for (let i = allFish.length - 1; i >= 0; i--) {
+        if (isOpaque(allFish[i], event)) return allFish[i];
+    }
+    return null;
+}
+
+tree.addEventListener("pointermove", function (event) {
+    const allFish = tree.querySelectorAll(".fish");
+    let hovering = false;
+
+    for (let i = allFish.length - 1; i >= 0; i--) {
+        if (!placing && !hovering && isOpaque(allFish[i], event)) {
+            allFish[i].style.pointerEvents = "auto";
+            hovering = true;
+        } else {
+            allFish[i].style.pointerEvents = "none";
+        }
+    }
+});
+
 tree.addEventListener("click", function (event) {
+    if (!placing) {
+        const hit = viewFish(event);
+        if (!hit) return;
+
+        readfish.src = hit.fish.picture;
+        readMessage.textContent = hit.fish.message;
+        readName.textContent = "from " + hit.fish.name;
+        readBox.showModal();
+        return;
+    }
+
     if (!placing) return;
 
-    const picture = form.querySelector("input[name='fish']:checked").value;
     const box = tree.getBoundingClientRect();
     
     tapX = Math.round((event.clientX - box.left) / box.width * 100);
