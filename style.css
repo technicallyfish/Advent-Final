@@ -258,6 +258,27 @@ input, textarea {
     background-color: #ece578;
 }
 
+#play-audio {
+    position: fixed;
+    top: calc(50% + 50px);
+    left: 50%;
+    font-size: 25px;
+    transform: translate(-50%, -50%);
+    color:#2c3e5f;
+    font-weight: bold;
+    background-color: white;
+    border: none;
+    padding: 8px;
+    border-radius: 8px;
+    flex-shrink: 0;
+    z-index: 15;
+}
+
+#play-audio:hover {
+    transform: translate(-50%, -50%) scale(1.02);
+    background-color: #ece578;
+}
+
 #return {
     position: fixed;
     top: 20px;

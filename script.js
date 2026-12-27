@@ -101,6 +101,8 @@ const cancelDelivery2 = document.getElementById("cancel-delivery-2");
 const introTree = document.getElementById("intro-ui");
 const returnHome = document.getElementById("return");
 
+const playAudio = document.getElementById("play-audio");
+
 let tapX = 0;
 let tapY = 0;
 let fishCount = 0;
@@ -268,6 +270,11 @@ preset.onclick = () => {
     // songNameDisplay.textContent = "See you tomorrow";
     
     audio.play()
+}
+
+playAudio.onclick = () => {
+    if (!file.files.length) return; 
+    audio.play();
 }
 
 //GAME FUNCTIONS
