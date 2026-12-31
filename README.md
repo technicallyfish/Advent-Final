@@ -2,6 +2,7 @@
 For the FINAL day (day 10) of Hack Club Advent!
 
 ### WHAT DID I MAKE?
+![delivery gameplay](delivery_gameplay.png)
 This is a website where you can leave messages by delivering them Flappy Bird-style to the tree on the other side of an icicle-filled cave!
 
 I combined...
